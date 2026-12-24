@@ -3,6 +3,7 @@ import type { MovieDetailResponse } from '@umt/shared/dto/media';
 import {
     MOVIE_DETAILS,
     MOVIES,
+    OTHER_MEDIA,
     PURCHASE_LINKS,
     RUMOR_EVIDENCE,
     RUMOR_HISTORY,
@@ -45,7 +46,7 @@ export const handlers = [
         const status = url.searchParams.get('status');
         const sort = url.searchParams.get('sort');
         const releaseDateFrom = url.searchParams.get('releaseDateFrom');
-        let items = MOVIES.filter((m) => !mediaCategory || m.mediaCategory === mediaCategory);
+        let items = [...MOVIES, ...OTHER_MEDIA].filter((m) => !mediaCategory || m.mediaCategory === mediaCategory);
         if (status && status !== 'ALL') items = items.filter((m) => m.releaseDateStatus === status);
         // same rule as the backend: undated (TBA) items can't be placed before the cutoff, so they stay
         if (releaseDateFrom) items = items.filter((m) => !m.releaseDate || m.releaseDate >= releaseDateFrom);

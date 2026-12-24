@@ -4,12 +4,15 @@ import type {
     DelayHistoryPoint,
     EvidenceItemResponse,
     GenreResponse,
+    MediaCategory,
+    MediaResponse,
     MediaVideoResponse,
     MovieDetailResponse,
     MovieResponse,
     PurchaseLinkResponse,
     RegionalReleaseResponse,
     ReleaseStatusHistoryResponse,
+    RoleType,
     RumorSnapshotResponse,
 } from '@umt/shared/dto/media';
 
@@ -78,6 +81,54 @@ export const MOVIES: MovieResponse[] = RAW_MOVIES.map((m, i) => ({
     previousReleaseDate: m.previousReleaseDate,
     latestDelayProbability: m.delayProbability,
     latestConfidenceTrend: m.trend,
+}));
+
+type OtherCategory = Exclude<MediaCategory, 'MOVIE'>;
+
+const SOURCE: Record<OtherCategory, { externalSource: MediaResponse['externalSource']; role: RoleType }> = {
+    TV_SHOW: { externalSource: 'TMDB', role: 'DIRECTOR' },
+    GAME: { externalSource: 'IGDB', role: 'DEVELOPER' },
+    BOOK: { externalSource: 'HARDCOVER', role: 'AUTHOR' },
+    MUSIC: { externalSource: 'MUSICBRAINZ', role: 'ARTIST' },
+};
+
+interface RawMedia {
+    category: OtherCategory;
+    title: string;
+    by: string;
+    genreName: string;
+    releaseDate: string | null;
+    status: MediaResponse['releaseDateStatus'];
+    delayProbability: number | null;
+    popularityScore: number;
+}
+
+const RAW_OTHER_MEDIA: RawMedia[] = [
+    { category: 'TV_SHOW', title: 'Harbour Nine', by: 'Ines Calloway', genreName: 'Crime', releaseDate: '2027-01-08', status: 'CONFIRMED', delayProbability: 7, popularityScore: 81 },
+    { category: 'TV_SHOW', title: 'The Cartographers', by: 'Jun Aldana', genreName: 'Fantasy', releaseDate: '2027-02-19', status: 'ANNOUNCED', delayProbability: 41, popularityScore: 76 },
+    { category: 'TV_SHOW', title: 'Low Orbit', by: 'Petra Simic', genreName: 'Sci-Fi', releaseDate: null, status: 'TBA', delayProbability: null, popularityScore: 49 },
+    { category: 'GAME', title: 'Ironroot', by: 'Lanternfish Studio', genreName: 'RPG', releaseDate: '2027-01-28', status: 'DELAYED', delayProbability: 71, popularityScore: 90 },
+    { category: 'GAME', title: 'Drift Protocol', by: 'Nine Volt Games', genreName: 'Racing', releaseDate: '2027-03-05', status: 'ANNOUNCED', delayProbability: 29, popularityScore: 63 },
+    { category: 'GAME', title: 'Mosslight', by: 'Tiny Kiln', genreName: 'Adventure', releaseDate: '2027-05-14', status: 'RUMORED', delayProbability: 55, popularityScore: 57 },
+    { category: 'BOOK', title: 'A Field Guide to Leaving', by: 'Oona Marsh', genreName: 'Literary Fiction', releaseDate: '2027-01-12', status: 'CONFIRMED', delayProbability: 3, popularityScore: 44 },
+    { category: 'BOOK', title: 'The Salt Archive', by: 'Teodor Lund', genreName: 'Mystery', releaseDate: '2027-04-06', status: 'ANNOUNCED', delayProbability: null, popularityScore: 39 },
+    { category: 'MUSIC', title: 'Paper Weather', by: 'Velvet Arcade', genreName: 'Indie Pop', releaseDate: '2027-01-22', status: 'ANNOUNCED', delayProbability: null, popularityScore: 0 },
+    { category: 'MUSIC', title: 'Undertow', by: 'Mara Quist', genreName: 'Electronic', releaseDate: '2027-02-12', status: 'ANNOUNCED', delayProbability: 18, popularityScore: 0 },
+];
+
+export const OTHER_MEDIA: MediaResponse[] = RAW_OTHER_MEDIA.map((m, i) => ({
+    id: slug(m.title),
+    mediaCategory: m.category,
+    title: m.title,
+    releaseDate: m.releaseDate,
+    releaseDateStatus: m.status,
+    popularityScore: m.popularityScore,
+    ratingCount: 0,
+    externalSource: SOURCE[m.category].externalSource,
+    externalSourceId: String(200000 + i),
+    genres: [genre(m.genreName)],
+    contributors: [{ id: `contributor-${slug(m.by)}`, name: m.by, contributorType: m.category === 'GAME' ? 'ORGANIZATION' : 'PERSON', role: SOURCE[m.category].role }],
+    latestDelayProbability: m.delayProbability,
 }));
 
 const MERIDIAN_LINE_CAST: CastMemberResponse[] = [

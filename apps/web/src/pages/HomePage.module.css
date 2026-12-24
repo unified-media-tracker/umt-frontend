@@ -1,0 +1,172 @@
+/* The hero stays dark in both themes: the poster wall needs it, same as the Movies feature card. */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: min(72vh, 600px);
+    min-height: 420px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0d1116;
+    color: #fff;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #0d1116 20%, rgba(13, 17, 22, 0.82) 48%, rgba(13, 17, 22, 0.15) 85%);
+}
+
+.wall {
+    position: absolute;
+    inset: -20% -8% -20% 22%;
+    z-index: -2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    transform: rotate(-8deg);
+}
+
+.wallRow {
+    display: flex;
+    gap: 16px;
+    animation: drift 60s linear infinite alternate;
+}
+
+.wallRow:nth-child(even) {
+    margin-left: -90px;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+    to {
+        transform: translateX(-12%);
+    }
+}
+
+.tile {
+    position: relative;
+    flex: none;
+    width: clamp(120px, 12vw, 176px);
+    aspect-ratio: 2 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.copy {
+    width: 100%;
+}
+
+.copy h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1;
+}
+
+.copy h1 span {
+    color: #e7b94c;
+}
+
+.copy p {
+    margin: 18px 0 26px;
+    max-width: 44ch;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #d3d9e0;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 7px;
+    background: #e7b94c;
+    color: #14171c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cta:hover {
+    background: #f0c968;
+}
+
+.filters {
+    padding-top: 34px;
+}
+
+.partial {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.shelf {
+    padding-top: 38px;
+}
+
+.shelfHead {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-bottom: 16px;
+}
+
+.shelfHead h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 26px;
+}
+
+.shelfHead span {
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 196px;
+    gap: 18px;
+    overflow-x: auto;
+    padding-bottom: 14px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+}
+
+.track > * {
+    scroll-snap-align: start;
+}
+
+.track:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+    .hero::after {
+        background: linear-gradient(0deg, #0d1116 25%, rgba(13, 17, 22, 0.72));
+    }
+
+    .wall {
+        inset: -10% -20%;
+    }
+
+    .track {
+        grid-auto-columns: 152px;
+        gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wallRow {
+        animation: none;
+    }
+}

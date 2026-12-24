@@ -7,7 +7,7 @@ import { posterGradient, posterInitials } from '../../lib/posterPlaceholder';
 import { CloseIcon, SearchIcon } from '../icons';
 import styles from './Header.module.css';
 
-const COMING_SOON = ['Home', 'TV', 'Games', 'Books', 'Music'] as const;
+const COMING_SOON = ['TV', 'Games', 'Books', 'Music'] as const;
 
 export function Header() {
     const { isAuthenticated, session, login } = useAuth();
@@ -58,19 +58,19 @@ export function Header() {
             <header className={styles.mast}>
                 <div className={`wrap ${styles.mastRow}`}>
                     <div className={styles.brand}>
-                        <Link to="/movies">UMT</Link>
+                        <Link to="/">UMT</Link>
                     </div>
                     <nav className={styles.nav} aria-label="Media types">
-                        <span className={styles.navComingSoon} aria-disabled="true" title="Coming soon">
-                            {COMING_SOON[0]}
-                        </span>
+                        <NavLink to="/" end className={({ isActive }) => (isActive ? styles.navCurrent : undefined)}>
+                            Home
+                        </NavLink>
                         <button type="button" onClick={() => setSearchOpen(true)} aria-haspopup="dialog">
                             Search
                         </button>
                         <NavLink to="/movies" className={({ isActive }) => (isActive ? styles.navCurrent : undefined)}>
                             Movies
                         </NavLink>
-                        {COMING_SOON.slice(1).map((item) => (
+                        {COMING_SOON.map((item) => (
                             <span key={item} className={styles.navComingSoon} aria-disabled="true" title="Coming soon">
                                 {item}
                             </span>

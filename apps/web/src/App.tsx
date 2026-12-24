@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { setAccessTokenProvider } from './lib/apiClient';
 import { userApi } from './lib/api';
 import { Header } from './components/layout/Header';
+import { HomePage } from './pages/HomePage';
 import { MoviesPage } from './pages/MoviesPage';
 import { MovieDetailPage } from './pages/MovieDetailPage';
 import styles from './App.module.css';
@@ -35,7 +36,7 @@ function App() {
         <BrowserRouter>
             <Header />
             <Routes>
-                <Route path="/" element={<Navigate to="/movies" replace />} />
+                <Route path="/" element={<HomePage />} />
                 <Route path="/movies" element={<MoviesPage />} />
                 <Route path="/movies/:id" element={<MovieDetailPage />} />
             </Routes>
