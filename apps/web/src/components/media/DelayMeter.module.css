@@ -1,0 +1,41 @@
+.meter {
+    height: 5px;
+    border-radius: 3px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.meter.low {
+    background: color-mix(in srgb, var(--ontime) 18%, var(--surface));
+}
+
+.meter.mid {
+    background: color-mix(in srgb, var(--rumor) 18%, var(--surface));
+}
+
+.meter.high {
+    background: color-mix(in srgb, var(--delay) 18%, var(--surface));
+}
+
+.fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--muted);
+    opacity: 0.4;
+}
+
+.fill.low {
+    background: var(--ontime);
+    opacity: 1;
+}
+
+.fill.mid {
+    background: var(--rumor);
+    opacity: 1;
+}
+
+.fill.high {
+    background: var(--delay);
+    opacity: 1;
+}

@@ -1,0 +1,148 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+}
+
+.track {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(10, 13, 17, 0.5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    padding: 0;
+}
+
+.track.on {
+    background: #e7b94c;
+    border-color: #e7b94c;
+    color: #14171c;
+}
+
+.title {
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 5px;
+}
+
+.title a:hover {
+    text-decoration: underline;
+}
+
+.sub {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.gen {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto; /* the status chip and the delay signal under it share the card's foot */
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.chip::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.chip.confirmed {
+    color: var(--ontime);
+    background: color-mix(in srgb, var(--ontime) 14%, transparent);
+}
+
+.chip.announced {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.chip.rumored {
+    color: var(--rumor);
+    background: color-mix(in srgb, var(--rumor) 14%, transparent);
+}
+
+.chip.delayed {
+    color: var(--delay);
+    background: color-mix(in srgb, var(--delay) 14%, transparent);
+}
+
+.chip.tba,
+.chip.released {
+    color: var(--muted);
+    background: var(--surface-2);
+}
+
+.was {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.sig {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sigTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.sigTop b {
+    font-size: 12.5px;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: 0;
+}
