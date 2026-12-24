@@ -1,0 +1,18 @@
+.foot {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 44px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.fbrand {
+    font-family: var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
